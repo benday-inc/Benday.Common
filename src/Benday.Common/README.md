@@ -20,10 +20,9 @@ dotnet add package Benday.Common
 
 ## Target Frameworks
 
-* .NET 8.0
-* .NET 9.0
 * .NET 10.0
-* .NET Standard 2.1
+* .NET 11.0
+* .NET Standard 2.1 (also covers .NET 8.0 and .NET 9.0)
 
 ## Quick Examples
 
