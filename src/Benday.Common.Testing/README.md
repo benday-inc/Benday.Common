@@ -256,8 +256,8 @@ public void ValidateUserData_CompleteProfile_PassesAllValidations()
 
 ## Requirements
 
-- .NET 8.0, .NET 9.0, or .NET 10.0
-- XUnit 2.x or higher
+- .NET 10.0 or .NET 11.0
+- xUnit v3 (4.x)
 - Moq 4.x or higher
 
 ## Bugs? Suggestions? Contribute?

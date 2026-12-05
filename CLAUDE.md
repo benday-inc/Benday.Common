@@ -6,14 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a .NET multi-project repository containing three published NuGet packages:
 
-- **Benday.Common** (v10.1.3) - A collection of classes for supporting the domain model pattern in .NET Core
-- **Benday.Common.Testing** (v4.0.0) - A collection of classes to streamline testing with XUnit and Moq
+- **Benday.Common** (v10.2.0) - A collection of classes for supporting the domain model pattern in .NET Core
+- **Benday.Common.Testing** (v5.0.0) - A collection of classes to streamline testing with XUnit and Moq
 - **Benday.Common.Interfaces** (v1.0.3) - A small package holding the core interface contracts (identity, repository, service, and multi-tenant abstractions) that the other two libraries build on
 
 Target frameworks vary by project:
 
-- **Benday.Common** - .NET 8.0, .NET 9.0, .NET 10.0, and .NET Standard 2.1
-- **Benday.Common.Testing** - .NET 8.0, .NET 9.0, and .NET 10.0
+- **Benday.Common** - .NET 10.0, .NET 11.0, and .NET Standard 2.1
+- **Benday.Common.Testing** - .NET 10.0 and .NET 11.0
 - **Benday.Common.Interfaces** - .NET Standard 2.1
 
 **Note:** There is a solution file (`Benday.Common.slnx`) but no legacy `.sln`. Build and test commands can target either the solution or individual `.csproj` files.
@@ -41,7 +41,7 @@ dotnet test test/Benday.Common.Testing.UnitTests/Benday.Common.Testing.UnitTests
 dotnet test --filter "MethodName=TestMethodName"
 ```
 
-Test projects target `net10.0` only.
+Test projects target `net10.0` and `net11.0`, so running them needs both runtimes. They use xUnit v3 on Microsoft Testing Platform; `global.json` selects that runner for `dotnet test`.
 
 ### Creating NuGet Packages
 All three library projects are configured with `<GeneratePackageOnBuild>True</GeneratePackageOnBuild>`, so packages are automatically generated during build.
@@ -132,7 +132,7 @@ The project uses:
 - **XUnit** for unit testing
 - **Moq** for mocking
 - Test projects follow the naming convention `*.UnitTests`
-- Test projects target `net10.0` only
+- Test projects target `net10.0` and `net11.0`
 
 ## Code Conventions
 
@@ -144,7 +144,7 @@ The project uses:
 ## Version Management
 
 - Each library uses semantic versioning, set via the `<TheVersion>` MSBuild property inside its own `.csproj`:
-  - Benday.Common - currently `10.1.3`
-  - Benday.Common.Testing - currently `4.0.0`
+  - Benday.Common - currently `10.2.0`
+  - Benday.Common.Testing - currently `5.0.0`
   - Benday.Common.Interfaces - currently `1.0.3`
 - All three packages live in this repo and are versioned/released together, so the internal dependencies use `ProjectReference` rather than `PackageReference`: Benday.Common references Benday.Common.Interfaces; Benday.Common.Testing references both Benday.Common and Benday.Common.Interfaces. Because the referenced projects are packable, `dotnet pack` automatically emits the corresponding NuGet dependencies in each `.nupkg` (floored at the version being built). This means the libraries always build from local source (no dependence on a published package), but it also means a referenced package must be published for a dependent package to be installable — publish/release the dependencies together and in order.
