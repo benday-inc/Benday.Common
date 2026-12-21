@@ -17,6 +17,7 @@
         <PackageIcon>bdc_mark_128_128.png</PackageIcon>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageProjectUrl>https://github.com/benday-inc/Benday.Common</PackageProjectUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>dotnet;csharp;interfaces;identity;repository;service-layer;domain-model</PackageTags>
         <RepositoryType>git</RepositoryType>
         <RepositoryUrl>https://github.com/benday-inc/Benday.Common.git</RepositoryUrl>
@@ -29,8 +30,9 @@
             <Pack>True</Pack>
             <PackagePath>\</PackagePath>
         </None>
-    </ItemGroup>
-    <ItemGroup>
-      
+        <None Include="README.md">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
     </ItemGroup>
 </Project>

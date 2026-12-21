@@ -79,7 +79,7 @@ if (value1.EqualsCaseInsensitive(value2)) { /* ... */ }
 ## About
 
 Written by Benjamin Day
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
+Pluralsight Author | Microsoft MVP
 https://www.benday.com
 https://www.slidespeaker.ai
 info@benday.com

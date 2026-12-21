@@ -3,6 +3,14 @@
 **Benday.Common** is a collection of classes for supporting the domain model pattern, searching, paging, and utilities in .NET.
 **Benday.Common.Testing** is a collection of classes to streamline testing with XUnit and Moq, including a comprehensive assertion library with descriptive failure messages.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+| Package | Version | Downloads |
+|---------|---------|-----------|
+| [Benday.Common](https://www.nuget.org/packages/Benday.Common/) | [![NuGet](https://img.shields.io/nuget/v/Benday.Common.svg)](https://www.nuget.org/packages/Benday.Common/) | [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Common.svg)](https://www.nuget.org/packages/Benday.Common/) |
+| [Benday.Common.Testing](https://www.nuget.org/packages/Benday.Common.Testing/) | [![NuGet](https://img.shields.io/nuget/v/Benday.Common.Testing.svg)](https://www.nuget.org/packages/Benday.Common.Testing/) | [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Common.Testing.svg)](https://www.nuget.org/packages/Benday.Common.Testing/) |
+| [Benday.Common.Interfaces](https://www.nuget.org/packages/Benday.Common.Interfaces/) | [![NuGet](https://img.shields.io/nuget/v/Benday.Common.Interfaces.svg)](https://www.nuget.org/packages/Benday.Common.Interfaces/) | [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Common.Interfaces.svg)](https://www.nuget.org/packages/Benday.Common.Interfaces/) |
+
 ## Installation
 
 Install via NuGet Package Manager:
@@ -316,7 +324,7 @@ collection.ShouldContain(item, "Describe why collection should contain this item
 ## About
 
 Written by Benjamin Day  
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer  
+Pluralsight Author | Microsoft MVP  
 https://www.benday.com  
 https://www.slidespeaker.ai  
 info@benday.com  
