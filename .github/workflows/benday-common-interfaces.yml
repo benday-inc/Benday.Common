@@ -61,7 +61,7 @@ jobs:
     environment: nuget-deploy
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
-      contents: read
+      contents: write  # the release step creates a tag and a release
       id-token: write  # required for NuGet trusted publishing (OIDC)
 
     steps:
@@ -84,3 +84,59 @@ jobs:
 
       - name: Push to NuGet
         run: dotnet nuget push *.nupkg --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Create GitHub release
+        # This repository publishes several packages, each with its own
+        # version, so the tag carries the package id: Benday.Common-v10.2.0.
+        # A push that does not change the version republishes nothing
+        # (--skip-duplicate above), and likewise creates no release here: the
+        # release for that version already exists.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MARK_LATEST: "false"
+        run: |
+          count=$(ls *.nupkg | wc -l)
+          if [ "$count" -ne 1 ]; then
+            echo "Error: expected exactly one package, found $count"
+            exit 1
+          fi
+
+          # The version comes from the package that was just pushed, so the
+          # release can never name a version other than the one on NuGet.
+          package=$(ls *.nupkg)
+          version=$(echo "$package" | sed -E 's/^.*\.([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)\.nupkg$/\1/')
+
+          if [ -z "$version" ] || [ "$version" = "$package" ]; then
+            echo "Error: could not read a version from '$package'"
+            exit 1
+          fi
+
+          id="${package%.$version.nupkg}"
+          tag="$id-v$version"
+
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $tag already exists; nothing to do."
+            exit 0
+          fi
+
+          args=(--repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag" --generate-notes)
+
+          # Generate the notes from this package's previous release, not from
+          # the most recent release of one of the other packages.
+          previous=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName \
+            --jq "[.[].tagName | select(startswith(\"$id-v\"))][0] // empty")
+          if [ -n "$previous" ]; then
+            args+=(--notes-start-tag "$previous")
+          fi
+
+          # A version with a suffix (1.2.3-alpha) is a prerelease.
+          case "$version" in
+            *-*) args+=(--prerelease) ;;
+          esac
+
+          # Only the main package's release is shown as the repository's "Latest".
+          if [ "$MARK_LATEST" != "true" ]; then
+            args+=(--latest=false)
+          fi
+
+          gh release create "$tag" "$package" "${args[@]}"
